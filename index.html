@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172522">
+  <meta name="description" content="Маршрут по Шотландии: остров Скай, долина Гленко и дорога среди гор и озёр.">
+  <title>Шотландия — дорога на север</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pine: #172522;
+      --night: #101a18;
+      --moss: #74806a;
+      --heather: #b7a5c2;
+      --mist: #e8e9e1;
+      --paper: #f3f1e9;
+      --ink: #202823;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid var(--heather); outline-offset: 5px; }
+    .hero {
+      min-height: 740px;
+      height: 100svh;
+      max-height: 1000px;
+      position: relative;
+      overflow: hidden;
+      color: #f4f2eb;
+      background: var(--pine) url("https://images.unsplash.com/photo-1659977193681-c40fa885527e?auto=format&fit=crop&w=2400&q=88") center 48% / cover no-repeat;
+      isolation: isolate;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(90deg, rgba(13,24,21,.88) 0%, rgba(13,24,21,.55) 43%, rgba(13,24,21,.06) 100%), linear-gradient(0deg, rgba(13,24,21,.25), transparent 40%);
+    }
+    .topbar { width: min(1320px, calc(100% - 96px)); margin: auto; padding-top: 34px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; }
+    .brand-mark { width: 44px; height: 48px; display: grid; place-items: center; color: #fff; transform: translateX(4px); }
+    .brand-mark img { width: 100%; height: 100%; display: block; object-fit: contain; filter: brightness(0) invert(1); }
+    .nav { display: flex; gap: 34px; font-size: 12px; color: rgba(244,242,235,.78); }
+    .nav a { text-decoration: none; }
+    .hero-content { width: min(1320px, calc(100% - 96px)); margin: 0 auto; position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding-top: 32px; pointer-events: none; }
+    .hero-content > * { pointer-events: auto; }
+    .overline { color: #d2c6d8; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 22px; }
+    h1 { max-width: 730px; margin: 0; font-family: var(--serif); font-weight: 500; letter-spacing: -.045em; font-size: clamp(58px, 8.4vw, 116px); line-height: .99; }
+    .hero-copy { margin: 28px 0 0; max-width: 400px; font-size: 15px; line-height: 1.75; color: rgba(244,242,235,.8); }
+    .hero-bottom { position: absolute; bottom: 38px; left: 50%; transform: translateX(-50%); width: min(1320px, calc(100% - 96px)); display: flex; align-items: end; justify-content: space-between; }
+    .route-meta { display: flex; gap: 38px; }
+    .meta-item { display: grid; gap: 5px; }
+    .meta-item span:first-child { font-size: 10px; letter-spacing: .13em; text-transform: uppercase; color: rgba(244,242,235,.59); }
+    .meta-item span:last-child { font-size: 13px; }
+    .scroll-cue { font-size: 11px; color: rgba(244,242,235,.7); text-decoration: none; border-bottom: 1px solid rgba(244,242,235,.45); padding-bottom: 7px; }
+    .journey { background: var(--paper); padding: 114px max(48px, calc((100vw - 1320px)/2)) 120px; }
+    .journey-head { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 60px; margin-bottom: 55px; }
+    .journey h2 { font-family: var(--serif); font-size: clamp(42px, 5.2vw, 68px); font-weight: 500; line-height: 1.04; letter-spacing: -.04em; margin: 0; max-width: 560px; }
+    .journey-intro { max-width: 415px; margin: 0 0 5px auto; color: #606961; line-height: 1.75; font-size: 14px; }
+    .stops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+    .stop { min-width: 0; display: flex; flex-direction: column; }
+    .stop:nth-child(2), .stop:nth-child(3) { margin-top: 0; }
+    .stop-photo { width: 100%; height: 265px; object-fit: cover; display: block; background: #c4c8bd; }
+    .stop-caption { display: flex; justify-content: space-between; align-items: baseline; margin-top: 17px; padding-bottom: 12px; border-bottom: 1px solid #c9ccc2; }
+    .stop-caption h3 { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 500; }
+    .stop-caption span { font-size: 11px; color: #777f75; }
+    .stop p { color: #626a62; font-size: 12px; line-height: 1.65; max-width: 310px; margin: 11px 0 0; }
+    @media (max-width: 760px) {
+      .hero { min-height: 720px; max-height: none; height: 100svh; background-position: 57% center; }
+      .hero::before { background: linear-gradient(90deg, rgba(13,24,21,.79), rgba(13,24,21,.2)), linear-gradient(0deg, rgba(13,24,21,.56), transparent 55%); }
+      .topbar, .hero-content, .hero-bottom { width: calc(100% - 44px); }
+      .topbar { padding-top: 22px; }
+      .nav { gap: 16px; font-size: 11px; }
+      .hero-content { padding-top: 0; }
+      h1 { font-size: clamp(58px, 15vw, 90px); }
+      .hero-copy { font-size: 14px; max-width: 340px; }
+      .hero-bottom { bottom: 26px; align-items: start; flex-direction: column; gap: 22px; }
+      .route-meta { gap: 23px; }
+      .journey { padding: 76px 22px 82px; }
+      .journey-head { display: block; margin-bottom: 34px; }
+      .journey-intro { margin: 20px 0 0; }
+      .stops { grid-template-columns: 1fr; gap: 32px; }
+      .stop:nth-child(n) { margin-top: 0; }
+      .stop-photo, .stop:nth-child(n) .stop-photo { height: min(68vw, 340px); }
+    }
+    @media (max-width: 420px) {
+      .nav a:first-child { display: none; }
+      .route-meta { gap: 16px; }
+      .meta-item span:last-child { font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="На главную">
+          <span class="brand-mark">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lion_rampant.svg" alt="Лев rampant — символ Шотландии">
+          </span>
+        </a>
+        <nav class="nav" aria-label="Навигация по странице">
+          <a href="#journey">Маршрут</a>
+          <a href="#journey">О поездке</a>
+        </nav>
+      </header>
+      <div class="hero-content" id="top">
+        <p class="overline">Шотландия · 7 дней в пути</p>
+        <h1 id="page-title">Там, где<br>кончается дорога</h1>
+        <p class="hero-copy">Острова, горные перевалы и озёра цвета стали. Путешествие на край карты — в своём ритме.</p>
+      </div>
+      <div class="hero-bottom">
+        <div class="route-meta" aria-label="Детали путешествия">
+          <div class="meta-item"><span>Маршрут</span><span>Эдинбург — остров Скай</span></div>
+          <div class="meta-item"><span>Когда ехать</span><span>Май — сентябрь</span></div>
+          <div class="meta-item"><span>Темп</span><span>Медленно и с остановками</span></div>
+        </div>
+        <a class="scroll-cue" href="#journey">Исследовать маршрут ↓</a>
+      </div>
+    </section>
+
+    <section class="journey" id="journey" aria-labelledby="journey-title">
+      <div class="journey-head">
+        <h2 id="journey-title">Три места,<br>которые остаются с тобой</h2>
+        <p class="journey-intro">Едем на север от Эдинбурга, оставляя время на длинные остановки. Здесь дорога сама становится частью путешествия.</p>
+      </div>
+      <div class="stops">
+        <article class="stop">
+          <img class="stop-photo" src="https://images.unsplash.com/photo-1599818871861-56562b6ae52e?auto=format&fit=crop&w=1100&q=85" alt="Буачайл-Этив-Мор в долине Гленко, скалистая река на переднем плане" loading="lazy">
+          <div class="stop-caption"><h3>Гленко</h3><span>День 2</span></div>
+          <p>Долина, в которой хочется выключить навигатор и просто идти вдоль гор.</p>
+        </article>
+        <article class="stop">
+          <img class="stop-photo" src="https://images.unsplash.com/photo-1608157184561-689ee27e0192?auto=format&fit=crop&w=1000&q=85" alt="Каяк на озере Лох-Ломонд у зелёных гор" loading="lazy">
+          <div class="stop-caption"><h3>Лох-Ломонд</h3><span>День 3</span></div>
+          <p>Тихая вода, маленькие причалы и первый вкус настоящего Хайленда.</p>
+        </article>
+        <article class="stop">
+          <img class="stop-photo" src="https://images.unsplash.com/photo-1732045133230-1a670eef8620?auto=format&fit=crop&w=1100&q=85" alt="Старик Сторр на острове Скай в тумане" loading="lazy">
+          <div class="stop-caption"><h3>Остров Скай</h3><span>Дни 5–7</span></div>
+          <p>Ветер с Атлантики, базальтовые скалы и тропы, которые ведут за горизонт.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+
