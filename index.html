@@ -19,10 +19,10 @@
       --paper: #f3f1e9;
       --ink: #202823;
       --serif: "Playfair Display", Georgia, serif;
-      --sans: "DM Sans", Arial, sans-serif;
+      --sans: "DM Sans", Arial, sans-serif; --ease-out: cubic-bezier(.23, 1, .32, 1);
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
     body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
     a { color: inherit; }
     a:focus-visible { outline: 2px solid var(--heather); outline-offset: 5px; }
@@ -45,21 +45,21 @@
     .brand-mark { width: 44px; height: 48px; display: grid; place-items: center; color: #fff; transform: translateX(4px); }
     .brand-mark img { width: 100%; height: 100%; display: block; object-fit: contain; filter: brightness(0) invert(1); }
     .nav { display: flex; gap: 34px; font-size: 12px; color: rgba(244,242,235,.78); }
-    .nav a { text-decoration: none; }
+    .nav a { text-decoration: none; position: relative; padding-bottom: 7px; transition: color 150ms var(--ease-out); } .nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 1px; background: currentColor; transition: right 180ms var(--ease-out); } .nav a:hover, .nav a:focus-visible { color: #fff; } .nav a:hover::after, .nav a:focus-visible::after { right: 0; }
     .hero-content { width: min(1320px, calc(100% - 96px)); margin: 0 auto; position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding-top: 32px; pointer-events: none; }
     .hero-content > * { pointer-events: auto; }
     .overline { color: #d2c6d8; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 22px; }
-    h1 { max-width: 730px; margin: 0; font-family: var(--serif); font-weight: 500; letter-spacing: -.045em; font-size: clamp(58px, 8.4vw, 116px); line-height: .99; }
-    .hero-copy { margin: 28px 0 0; max-width: 400px; font-size: 15px; line-height: 1.75; color: rgba(244,242,235,.8); }
+    h1 { max-width: 730px; margin: 0; font-family: var(--serif); font-weight: 500; letter-spacing: -.035em; font-size: clamp(58px, 8.4vw, 116px); line-height: .99; text-wrap: balance; animation: hero-title-in 850ms var(--ease-out) both; }
+    .hero-copy { margin: 28px 0 0; max-width: 400px; font-size: 15px; line-height: 1.75; color: rgba(244,242,235,.8); animation: hero-copy-in 700ms 180ms var(--ease-out) both; }
     .hero-bottom { position: absolute; bottom: 38px; left: 50%; transform: translateX(-50%); width: min(1320px, calc(100% - 96px)); display: flex; align-items: end; justify-content: space-between; }
     .route-meta { display: flex; gap: 38px; }
     .meta-item { display: grid; gap: 5px; }
     .meta-item span:first-child { font-size: 10px; letter-spacing: .13em; text-transform: uppercase; color: rgba(244,242,235,.59); }
     .meta-item span:last-child { font-size: 13px; }
-    .scroll-cue { font-size: 11px; color: rgba(244,242,235,.7); text-decoration: none; border-bottom: 1px solid rgba(244,242,235,.45); padding-bottom: 7px; }
+    .scroll-cue { font-size: 11px; color: rgba(244,242,235,.7); text-decoration: none; border-bottom: 1px solid rgba(244,242,235,.45); padding-bottom: 7px; transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 150ms var(--ease-out); } .scroll-cue:hover, .scroll-cue:focus-visible { color: #fff; border-color: #fff; transform: translateY(-2px); }
     .journey { background: var(--paper); padding: 114px max(48px, calc((100vw - 1320px)/2)) 120px; }
     .journey-head { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 60px; margin-bottom: 55px; }
-    .journey h2 { font-family: var(--serif); font-size: clamp(42px, 5.2vw, 68px); font-weight: 500; line-height: 1.04; letter-spacing: -.04em; margin: 0; max-width: 560px; }
+    .journey h2 { font-family: var(--serif); font-size: clamp(42px, 5.2vw, 68px); font-weight: 500; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; margin: 0; max-width: 560px; }
     .journey-intro { max-width: 415px; margin: 0 0 5px auto; color: #606961; line-height: 1.75; font-size: 14px; }
     .stops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
     .stop { min-width: 0; display: flex; flex-direction: column; }
@@ -92,7 +92,7 @@
       .route-meta { gap: 16px; }
       .meta-item span:last-child { font-size: 12px; }
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @keyframes hero-title-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } } @keyframes hero-copy-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } } @media (prefers-reduced-motion: reduce) { h1, .hero-copy { animation: none; } html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
@@ -110,7 +110,7 @@
         </nav>
       </header>
       <div class="hero-content" id="top">
-        <p class="overline">Шотландия · 7 дней в пути</p>
+        
         <h1 id="page-title">Там, где<br>кончается дорога</h1>
         <p class="hero-copy">Острова, горные перевалы и озёра цвета стали. Путешествие на край карты — в своём ритме.</p>
       </div>
