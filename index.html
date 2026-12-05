@@ -1,14 +1,13 @@
 <!doctype html>
-<html lang="ru">
-<head>
+<html lang="ru"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#172522">
   <meta name="description" content="Маршрут по Шотландии: остров Скай, долина Гленко и дорога среди гор и озёр.">
   <title>Шотландия — дорога на север</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       --pine: #172522;
@@ -19,7 +18,9 @@
       --paper: #f3f1e9;
       --ink: #202823;
       --serif: "Playfair Display", Georgia, serif;
-      --sans: "DM Sans", Arial, sans-serif; --ease-out: cubic-bezier(.23, 1, .32, 1); --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+      --sans: "DM Sans", Arial, sans-serif;
+      --ease-out: cubic-bezier(.23, 1, .32, 1);
+      --ease-in-out: cubic-bezier(.77, 0, .175, 1);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 24px; }
@@ -27,16 +28,17 @@
     a { color: inherit; }
     a:focus-visible { outline: 2px solid var(--heather); outline-offset: 5px; }
     .hero {
-      min-height: 740px;
-      height: 100svh;
-      max-height: 1000px;
+      min-height: 150svh;
+      height: 150svh;
+      max-height: none;
       position: relative;
-      overflow: hidden;
+      overflow: visible;
       color: #f4f2eb;
-      background: var(--pine) url("https://images.unsplash.com/photo-1659977193681-c40fa885527e?auto=format&fit=crop&w=2400&q=88") center 48% / cover no-repeat;
-      isolation: isolate;
+      background: var(--pine);
     }
-    .hero::before {
+    .hero-sticky { position: sticky; top: 0; height: 100svh; min-height: 740px; max-height: 1000px; overflow: hidden; isolation: isolate; }
+    .hero-media { position: absolute; inset: -4%; z-index: -2; background: var(--pine) url("https://images.unsplash.com/photo-1659977193681-c40fa885527e?auto=format&fit=crop&w=2400&q=88") center 48% / cover no-repeat; transform: scale(1.04); }
+    .hero-sticky::before {
       content: ""; position: absolute; inset: 0; z-index: -1;
       background: linear-gradient(90deg, rgba(13,24,21,.88) 0%, rgba(13,24,21,.55) 43%, rgba(13,24,21,.06) 100%), linear-gradient(0deg, rgba(13,24,21,.25), transparent 40%);
     }
@@ -45,34 +47,61 @@
     .brand-mark { width: 44px; height: 48px; display: grid; place-items: center; color: #fff; transform: translateX(4px); }
     .brand-mark img { width: 100%; height: 100%; display: block; object-fit: contain; filter: brightness(0) invert(1); }
     .nav { display: flex; gap: 34px; font-size: 12px; color: rgba(244,242,235,.78); }
-    .nav a { text-decoration: none; position: relative; padding-bottom: 7px; transition: color 150ms var(--ease-out); } .nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 1px; background: currentColor; transition: right 180ms var(--ease-out); } .nav a:hover, .nav a:focus-visible { color: #fff; } .nav a:hover::after, .nav a:focus-visible::after { right: 0; }
+    .nav a { text-decoration: none; position: relative; padding-bottom: 7px; transition: color 150ms var(--ease-out); }
+    .nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 1px; background: currentColor; transition: right 180ms var(--ease-out); }
+    .nav a:hover, .nav a:focus-visible { color: #fff; }
+    .nav a:hover::after, .nav a:focus-visible::after { right: 0; }
     .hero-content { width: min(1320px, calc(100% - 96px)); margin: 0 auto; position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding-top: 32px; pointer-events: none; }
     .hero-content > * { pointer-events: auto; }
-    .overline { color: #d2c6d8; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 22px; }
     h1 { max-width: 730px; margin: 0; font-family: var(--serif); font-weight: 500; letter-spacing: -.035em; font-size: clamp(58px, 8.4vw, 116px); line-height: .99; text-wrap: balance; animation: hero-title-in 850ms var(--ease-out) both; }
     .hero-copy { margin: 28px 0 0; max-width: 400px; font-size: 15px; line-height: 1.75; color: rgba(244,242,235,.8); animation: hero-copy-in 700ms 180ms var(--ease-out) both; }
+    .hero-progress { position: absolute; right: max(48px, calc((100vw - 1320px)/2)); top: 50%; width: 1px; height: 92px; background: rgba(244,242,235,.28); transform: translateY(-50%); overflow: hidden; }
+    .hero-progress::after { content: ""; position: absolute; inset: 0 0 auto; height: 34%; background: #fff; transform-origin: top; }
     .hero-bottom { position: absolute; bottom: 38px; left: 50%; transform: translateX(-50%); width: min(1320px, calc(100% - 96px)); display: flex; align-items: end; justify-content: space-between; }
     .route-meta { display: flex; gap: 38px; }
     .meta-item { display: grid; gap: 5px; }
     .meta-item span:first-child { font-size: 10px; letter-spacing: .13em; text-transform: uppercase; color: rgba(244,242,235,.59); }
     .meta-item span:last-child { font-size: 13px; }
-    .scroll-cue { font-size: 11px; color: rgba(244,242,235,.7); text-decoration: none; border-bottom: 1px solid rgba(244,242,235,.45); padding-bottom: 7px; transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 150ms var(--ease-out); } .scroll-cue:hover, .scroll-cue:focus-visible { color: #fff; border-color: #fff; transform: translateY(-2px); }
+    .scroll-cue { font-size: 11px; color: rgba(244,242,235,.7); text-decoration: none; border-bottom: 1px solid rgba(244,242,235,.45); padding-bottom: 7px; transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 150ms var(--ease-out); }
+    .scroll-cue:hover, .scroll-cue:focus-visible { color: #fff; border-color: #fff; transform: translateY(-2px); }
     .journey { background: var(--paper); padding: 114px max(48px, calc((100vw - 1320px)/2)) 120px; }
     .journey-head { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 60px; margin-bottom: 55px; }
     .journey h2 { font-family: var(--serif); font-size: clamp(42px, 5.2vw, 68px); font-weight: 500; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; margin: 0; max-width: 560px; }
     .journey-intro { max-width: 415px; margin: 0 0 5px auto; color: #606961; line-height: 1.75; font-size: 14px; }
     .stops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
-    .stop { min-width: 0; display: flex; flex-direction: column; --reveal-delay: 0ms; } .journey-head[data-reveal], .stop[data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: var(--reveal-delay, 0ms); } .journey-head[data-reveal][data-visible], .stop[data-reveal][data-visible] { opacity: 1; transform: translateY(0); } .stop:nth-child(2) { --reveal-delay: 90ms; } .stop:nth-child(3) { --reveal-delay: 180ms; }
+    .stop { min-width: 0; display: flex; flex-direction: column; --reveal-delay: 0ms; }
+    .journey-head[data-reveal], .stop[data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
+    .journey-head[data-reveal][data-visible], .stop[data-reveal][data-visible] { opacity: 1; transform: translateY(0); }
+    .stop:nth-child(2) { --reveal-delay: 90ms; }
+    .stop:nth-child(3) { --reveal-delay: 180ms; }
     .stop:nth-child(2), .stop:nth-child(3) { margin-top: 0; }
-    .stop-photo { width: 100%; height: 265px; object-fit: cover; display: block; background: #c4c8bd; transform: scale(1.04); transition: transform 1000ms var(--ease-out); } .stop-photo[data-visible] { transform: scale(1); }
+    .stop-photo { width: 100%; height: 265px; object-fit: cover; display: block; background: #c4c8bd; transform: scale(1.04); transition: transform 1000ms var(--ease-out); }
+    .stop-photo[data-visible] { transform: scale(1); }
     .stop-caption { display: flex; justify-content: space-between; align-items: baseline; margin-top: 17px; padding-bottom: 12px; border-bottom: 1px solid #c9ccc2; }
     .stop-caption h3 { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 500; }
     .stop-caption span { font-size: 11px; color: #777f75; }
     .stop p { color: #626a62; font-size: 12px; line-height: 1.65; max-width: 310px; margin: 11px 0 0; }
+    @keyframes hero-title-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes hero-copy-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes hero-media-scroll { from { transform: scale(1.04) translate3d(0, 0, 0); } to { transform: scale(1.16) translate3d(0, -2%, 0); } }
+    @keyframes hero-progress-scroll { from { transform: scaleY(.2); } to { transform: scaleY(1); } }
+    @supports (animation-timeline: scroll()) {
+      .hero-media { animation: hero-media-scroll linear both; animation-timeline: scroll(root block); animation-range: entry 0% exit 100%; }
+      .hero-progress::after { animation: hero-progress-scroll linear both; animation-timeline: scroll(root block); animation-range: entry 0% exit 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      h1, .hero-copy { animation: none; }
+      .nav a, .nav a::after, .scroll-cue, .journey-head[data-reveal], .stop[data-reveal], .stop-photo { transition: none; }
+      .journey-head[data-reveal], .stop[data-reveal] { opacity: 1; transform: none; }
+      .stop-photo { transform: none; }
+    }
     @media (max-width: 760px) {
-      .hero { min-height: 720px; max-height: none; height: 100svh; background-position: 57% center; }
-      .hero::before { background: linear-gradient(90deg, rgba(13,24,21,.79), rgba(13,24,21,.2)), linear-gradient(0deg, rgba(13,24,21,.56), transparent 55%); }
+      .hero { min-height: 138svh; height: 138svh; }
+      .hero-sticky { min-height: 720px; height: 100svh; }
+      .hero-media { background-position: 57% center; }
+      .hero-sticky::before { background: linear-gradient(90deg, rgba(13,24,21,.79), rgba(13,24,21,.2)), linear-gradient(0deg, rgba(13,24,21,.56), transparent 55%); }
       .topbar, .hero-content, .hero-bottom { width: calc(100% - 44px); }
+      .hero-progress { right: 22px; height: 64px; }
       .topbar { padding-top: 22px; }
       .nav { gap: 16px; font-size: 11px; }
       .hero-content { padding-top: 0; }
@@ -92,62 +121,89 @@
       .route-meta { gap: 16px; }
       .meta-item span:last-child { font-size: 12px; }
     }
-    @keyframes hero-title-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } } @keyframes hero-copy-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } } @media (prefers-reduced-motion: reduce) { h1, .hero-copy { animation: none; } html { scroll-behavior: auto; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media (prefers-reduced-motion: reduce) {
+      .hero { min-height: 100svh; height: 100svh; }
+      .hero-media { animation: none; transform: scale(1.04); }
+      .hero-progress::after { animation: none; transform: scaleY(.34); }
+    }
   </style>
 </head>
 <body>
   <main>
     <section class="hero" aria-labelledby="page-title">
-      <header class="topbar">
-        <a class="brand" href="#top" aria-label="На главную">
-          <span class="brand-mark">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lion_rampant.svg" alt="Лев rampant — символ Шотландии">
-          </span>
-        </a>
-        <nav class="nav" aria-label="Навигация по странице">
-          <a href="#journey">Маршрут</a>
-          <a href="#journey">О поездке</a>
-        </nav>
-      </header>
-      <div class="hero-content" id="top">
-        
-        <h1 id="page-title">Там, где<br>кончается дорога</h1>
-        <p class="hero-copy">Острова, горные перевалы и озёра цвета стали. Путешествие на край карты — в своём ритме.</p>
-      </div>
-      <div class="hero-bottom">
-        <div class="route-meta" aria-label="Детали путешествия">
-          <div class="meta-item"><span>Маршрут</span><span>Эдинбург — остров Скай</span></div>
-          <div class="meta-item"><span>Когда ехать</span><span>Май — сентябрь</span></div>
-          <div class="meta-item"><span>Темп</span><span>Медленно и с остановками</span></div>
+      <div class="hero-sticky">
+        <div class="hero-media" aria-hidden="true"></div>
+        <header class="topbar">
+          <a class="brand" href="#top" aria-label="На главную">
+            <span class="brand-mark">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lion_rampant.svg" alt="Лев rampant — символ Шотландии">
+            </span>
+          </a>
+          <nav class="nav" aria-label="Навигация по странице">
+            <a href="#journey">Маршрут</a>
+            <a href="#journey">О поездке</a>
+          </nav>
+        </header>
+        <div class="hero-content" id="top">
+          <h1 id="page-title">Там, где<br>кончается дорога</h1>
+          <p class="hero-copy">Острова, горные перевалы и озёра цвета стали. Путешествие на край карты — в своём ритме.</p>
         </div>
-        <a class="scroll-cue" href="#journey">Исследовать маршрут ↓</a>
+        <div class="hero-bottom">
+          <div class="route-meta" aria-label="Детали путешествия">
+            <div class="meta-item"><span>Маршрут</span><span>Эдинбург — остров Скай</span></div>
+            <div class="meta-item"><span>Когда ехать</span><span>Май — сентябрь</span></div>
+            <div class="meta-item"><span>Темп</span><span>Медленно и с остановками</span></div>
+          </div>
+          <a class="scroll-cue" href="#journey">Исследовать маршрут ↓</a>
+        </div>
+        <div class="hero-progress" aria-hidden="true"></div>
       </div>
     </section>
 
     <section class="journey" id="journey" aria-labelledby="journey-title">
-      <div class="journey-head" data-reveal>
+      <div class="journey-head" data-reveal="">
         <h2 id="journey-title">Три места,<br>которые остаются с тобой</h2>
         <p class="journey-intro">Едем на север от Эдинбурга, оставляя время на длинные остановки. Здесь дорога сама становится частью путешествия.</p>
       </div>
       <div class="stops">
-        <article class="stop" data-reveal>
-          <img class="stop-photo" data-reveal src="https://images.unsplash.com/photo-1599818871861-56562b6ae52e?auto=format&fit=crop&w=1100&q=85" alt="Буачайл-Этив-Мор в долине Гленко, скалистая река на переднем плане" loading="lazy">
+        <article class="stop" data-reveal="">
+          <img class="stop-photo" data-reveal="" src="https://images.unsplash.com/photo-1599818871861-56562b6ae52e?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Буачайл-Этив-Мор в долине Гленко, скалистая река на переднем плане" loading="lazy">
           <div class="stop-caption"><h3>Гленко</h3><span>День 2</span></div>
           <p>Долина, в которой хочется выключить навигатор и просто идти вдоль гор.</p>
         </article>
-        <article class="stop" data-reveal>
-          <img class="stop-photo" data-reveal src="https://images.unsplash.com/photo-1608157184561-689ee27e0192?auto=format&fit=crop&w=1000&q=85" alt="Каяк на озере Лох-Ломонд у зелёных гор" loading="lazy">
+        <article class="stop" data-reveal="">
+          <img class="stop-photo" data-reveal="" src="https://images.unsplash.com/photo-1608157184561-689ee27e0192?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Каяк на озере Лох-Ломонд у зелёных гор" loading="lazy">
           <div class="stop-caption"><h3>Лох-Ломонд</h3><span>День 3</span></div>
           <p>Тихая вода, маленькие причалы и первый вкус настоящего Хайленда.</p>
         </article>
-        <article class="stop" data-reveal>
-          <img class="stop-photo" data-reveal src="https://images.unsplash.com/photo-1732045133230-1a670eef8620?auto=format&fit=crop&w=1100&q=85" alt="Старик Сторр на острове Скай в тумане" loading="lazy">
+        <article class="stop" data-reveal="">
+          <img class="stop-photo" data-reveal="" src="https://images.unsplash.com/photo-1732045133230-1a670eef8620?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Старик Сторр на острове Скай в тумане" loading="lazy">
           <div class="stop-caption"><h3>Остров Скай</h3><span>Дни 5–7</span></div>
           <p>Ветер с Атлантики, базальтовые скалы и тропы, которые ведут за горизонт.</p>
         </article>
       </div>
     </section>
   </main>
-<script>const revealItems = document.querySelectorAll('[data-reveal]'); const revealAll = () => revealItems.forEach((item) => item.dataset.visible = ''); if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) { const revealObserver = new IntersectionObserver((entries, observer) => { entries.forEach((entry) => { if (!entry.isIntersecting) return; entry.target.dataset.visible = ''; observer.unobserve(entry.target); }); }, { rootMargin: '0px 0px -12% 0px', threshold: 0.1 }); revealItems.forEach((item) => revealObserver.observe(item)); } else { revealAll(); }</script></body>
-</html>
+  <script>
+    const revealItems = document.querySelectorAll('[data-reveal]');
+    const revealAll = () => revealItems.forEach((item) => item.dataset.visible = '');
 
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.dataset.visible = '';
+          observer.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.1 });
+
+      revealItems.forEach((item) => revealObserver.observe(item));
+    } else {
+      revealAll();
+    }
+  </script>
+
+
+
+</body></html>
