@@ -19,7 +19,7 @@
       --paper: #f3f1e9;
       --ink: #202823;
       --serif: "Playfair Display", Georgia, serif;
-      --sans: "DM Sans", Arial, sans-serif; --ease-out: cubic-bezier(.23, 1, .32, 1);
+      --sans: "DM Sans", Arial, sans-serif; --ease-out: cubic-bezier(.23, 1, .32, 1); --ease-in-out: cubic-bezier(.77, 0, .175, 1);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 24px; }
@@ -62,9 +62,9 @@
     .journey h2 { font-family: var(--serif); font-size: clamp(42px, 5.2vw, 68px); font-weight: 500; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; margin: 0; max-width: 560px; }
     .journey-intro { max-width: 415px; margin: 0 0 5px auto; color: #606961; line-height: 1.75; font-size: 14px; }
     .stops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
-    .stop { min-width: 0; display: flex; flex-direction: column; }
+    .stop { min-width: 0; display: flex; flex-direction: column; --reveal-delay: 0ms; } .journey-head[data-reveal], .stop[data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: var(--reveal-delay, 0ms); } .journey-head[data-reveal][data-visible], .stop[data-reveal][data-visible] { opacity: 1; transform: translateY(0); } .stop:nth-child(2) { --reveal-delay: 90ms; } .stop:nth-child(3) { --reveal-delay: 180ms; }
     .stop:nth-child(2), .stop:nth-child(3) { margin-top: 0; }
-    .stop-photo { width: 100%; height: 265px; object-fit: cover; display: block; background: #c4c8bd; }
+    .stop-photo { width: 100%; height: 265px; object-fit: cover; display: block; background: #c4c8bd; clip-path: inset(0 0 100% 0); transform: scale(1.04); transition: clip-path 850ms var(--ease-in-out), transform 1000ms var(--ease-out); } .stop-photo[data-visible] { clip-path: inset(0 0 0 0); transform: scale(1); }
     .stop-caption { display: flex; justify-content: space-between; align-items: baseline; margin-top: 17px; padding-bottom: 12px; border-bottom: 1px solid #c9ccc2; }
     .stop-caption h3 { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 500; }
     .stop-caption span { font-size: 11px; color: #777f75; }
@@ -125,29 +125,29 @@
     </section>
 
     <section class="journey" id="journey" aria-labelledby="journey-title">
-      <div class="journey-head">
+      <div class="journey-head" data-reveal>
         <h2 id="journey-title">Три места,<br>которые остаются с тобой</h2>
         <p class="journey-intro">Едем на север от Эдинбурга, оставляя время на длинные остановки. Здесь дорога сама становится частью путешествия.</p>
       </div>
       <div class="stops">
-        <article class="stop">
-          <img class="stop-photo" src="https://images.unsplash.com/photo-1599818871861-56562b6ae52e?auto=format&fit=crop&w=1100&q=85" alt="Буачайл-Этив-Мор в долине Гленко, скалистая река на переднем плане" loading="lazy">
+        <article class="stop" data-reveal>
+          <img class="stop-photo" data-reveal src="https://images.unsplash.com/photo-1599818871861-56562b6ae52e?auto=format&fit=crop&w=1100&q=85" alt="Буачайл-Этив-Мор в долине Гленко, скалистая река на переднем плане" loading="lazy">
           <div class="stop-caption"><h3>Гленко</h3><span>День 2</span></div>
           <p>Долина, в которой хочется выключить навигатор и просто идти вдоль гор.</p>
         </article>
-        <article class="stop">
-          <img class="stop-photo" src="https://images.unsplash.com/photo-1608157184561-689ee27e0192?auto=format&fit=crop&w=1000&q=85" alt="Каяк на озере Лох-Ломонд у зелёных гор" loading="lazy">
+        <article class="stop" data-reveal>
+          <img class="stop-photo" data-reveal src="https://images.unsplash.com/photo-1608157184561-689ee27e0192?auto=format&fit=crop&w=1000&q=85" alt="Каяк на озере Лох-Ломонд у зелёных гор" loading="lazy">
           <div class="stop-caption"><h3>Лох-Ломонд</h3><span>День 3</span></div>
           <p>Тихая вода, маленькие причалы и первый вкус настоящего Хайленда.</p>
         </article>
-        <article class="stop">
-          <img class="stop-photo" src="https://images.unsplash.com/photo-1732045133230-1a670eef8620?auto=format&fit=crop&w=1100&q=85" alt="Старик Сторр на острове Скай в тумане" loading="lazy">
+        <article class="stop" data-reveal>
+          <img class="stop-photo" data-reveal src="https://images.unsplash.com/photo-1732045133230-1a670eef8620?auto=format&fit=crop&w=1100&q=85" alt="Старик Сторр на острове Скай в тумане" loading="lazy">
           <div class="stop-caption"><h3>Остров Скай</h3><span>Дни 5–7</span></div>
           <p>Ветер с Атлантики, базальтовые скалы и тропы, которые ведут за горизонт.</p>
         </article>
       </div>
     </section>
   </main>
-</body>
+<script>const revealItems = document.querySelectorAll('[data-reveal]'); const revealAll = () => revealItems.forEach((item) => item.dataset.visible = ''); if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) { const revealObserver = new IntersectionObserver((entries, observer) => { entries.forEach((entry) => { if (!entry.isIntersecting) return; entry.target.dataset.visible = ''; observer.unobserve(entry.target); }); }, { rootMargin: '0px 0px -12% 0px', threshold: 0.1 }); revealItems.forEach((item) => revealObserver.observe(item)); } else { revealAll(); }</script></body>
 </html>
 
