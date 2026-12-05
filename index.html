@@ -38,6 +38,12 @@
     }
     .hero-sticky { position: sticky; top: 0; height: 100svh; min-height: 740px; max-height: 1000px; overflow: hidden; isolation: isolate; }
     .hero-media { position: absolute; inset: -4%; z-index: -2; background: var(--pine) url("https://images.unsplash.com/photo-1659977193681-c40fa885527e?auto=format&fit=crop&w=2400&q=88") center 48% / cover no-repeat; transform: scale(1.04); }
+    .hero-scenes { position: absolute; inset: -5%; z-index: -2; overflow: hidden; }
+    .hero-scene { position: absolute; inset: 0; background-position: center; background-size: cover; opacity: 0; transform: scale(1.08); transition: opacity 220ms linear; will-change: opacity, transform; }
+    .hero-scene.is-active { opacity: 1; }
+    .hero-scene::after { content: ""; position: absolute; inset: 0; background: rgba(11, 20, 18, .2); }
+    .hero-chapter { position: absolute; right: max(78px, calc((100vw - 1320px)/2 + 48px)); bottom: 38px; z-index: 2; color: rgba(244,242,235,.72); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out); }
+    .hero-chapter strong { display: block; margin-top: 8px; color: #fff; font: 500 24px/1 var(--serif); letter-spacing: -.02em; text-transform: none; }
     .hero-sticky::before {
       content: ""; position: absolute; inset: 0; z-index: -1;
       background: linear-gradient(90deg, rgba(13,24,21,.88) 0%, rgba(13,24,21,.55) 43%, rgba(13,24,21,.06) 100%), linear-gradient(0deg, rgba(13,24,21,.25), transparent 40%);
@@ -102,6 +108,7 @@
       .hero-sticky::before { background: linear-gradient(90deg, rgba(13,24,21,.79), rgba(13,24,21,.2)), linear-gradient(0deg, rgba(13,24,21,.56), transparent 55%); }
       .topbar, .hero-content, .hero-bottom { width: calc(100% - 44px); }
       .hero-progress { right: 22px; height: 64px; }
+      .hero-chapter { right: 22px; bottom: 26px; }
       .topbar { padding-top: 22px; }
       .nav { gap: 16px; font-size: 11px; }
       .hero-content { padding-top: 0; }
@@ -134,6 +141,11 @@
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-sticky">
         <div class="hero-media" aria-hidden="true"></div>
+        <div class="hero-scenes" aria-hidden="true">
+          <div class="hero-scene is-active" data-scene="0" style="background-image: url(&quot;https://images.unsplash.com/photo-1659977193681-c40fa885527e?auto=format&amp;fit=crop&amp;w=2400&amp;q=88&quot;); background-position: center 48%; opacity: 1; transform: scale(1.08) translate3d(0px, 0%, 0px);"></div>
+          <div class="hero-scene" data-scene="1" style="background-image: url(&quot;https://images.unsplash.com/photo-1608157184561-689ee27e0192?auto=format&amp;fit=crop&amp;w=2400&amp;q=88&quot;); background-position: center 52%; opacity: 0; transform: scale(1.08) translate3d(0px, 0%, 0px);"></div>
+          <div class="hero-scene" data-scene="2" style="background-image: url(&quot;https://images.unsplash.com/photo-1732045133230-1a670eef8620?auto=format&amp;fit=crop&amp;w=2400&amp;q=88&quot;); background-position: center 46%; opacity: 0; transform: scale(1.08) translate3d(0px, 0%, 0px);"></div>
+        </div>
         <header class="topbar">
           <a class="brand" href="#top" aria-label="На главную">
             <span class="brand-mark">
@@ -145,7 +157,7 @@
             <a href="#journey">О поездке</a>
           </nav>
         </header>
-        <div class="hero-content" id="top">
+        <div class="hero-content" id="top" style="opacity: 1; transform: translate3d(0px, 0px, 0px);">
           <h1 id="page-title">Там, где<br>кончается дорога</h1>
           <p class="hero-copy">Острова, горные перевалы и озёра цвета стали. Путешествие на край карты — в своём ритме.</p>
         </div>
@@ -157,6 +169,7 @@
           </div>
           <a class="scroll-cue" href="#journey">Исследовать маршрут ↓</a>
         </div>
+        <div class="hero-chapter" aria-live="polite" style="opacity: 1;"><span>01 / 03</span><strong>Дорога на север</strong></div>
         <div class="hero-progress" aria-hidden="true"></div>
       </div>
     </section>
@@ -186,6 +199,44 @@
     </section>
   </main>
   <script>
+    const hero = document.querySelector('.hero');
+    const heroContent = document.querySelector('.hero-content');
+    const heroScenes = [...document.querySelectorAll('.hero-scene')];
+    const heroChapter = document.querySelector('.hero-chapter');
+    const chapterNames = ['Дорога на север', 'Вода цвета стали', 'Острова за горизонтом'];
+    let motionFrame = 0;
+
+    const updateHeroScene = () => {
+      motionFrame = 0;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const range = Math.max(1, hero.offsetHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, (window.scrollY - hero.offsetTop) / range));
+      const sceneFloat = progress * (heroScenes.length - 1);
+      const activeIndex = Math.min(heroScenes.length - 1, Math.floor(sceneFloat + .5));
+      heroScenes.forEach((scene, index) => {
+        const distance = Math.abs(sceneFloat - index);
+        scene.classList.toggle('is-active', index === activeIndex);
+        scene.style.opacity = String(Math.max(0, 1 - distance * 1.65));
+        scene.style.transform = `scale(${1.08 + progress * .08}) translate3d(0, ${progress * -2}%, 0)`;
+      });
+      if (heroChapter) {
+        heroChapter.style.opacity = progress > .96 ? '.0' : '1';
+        heroChapter.querySelector('span').textContent = `${String(activeIndex + 1).padStart(2, '0')} / 03`;
+        heroChapter.querySelector('strong').textContent = chapterNames[activeIndex];
+      }
+      if (heroContent) {
+        const contentFade = Math.min(1, Math.max(0, (progress - .48) / .34));
+        heroContent.style.opacity = String(1 - contentFade);
+        heroContent.style.transform = `translate3d(0, ${contentFade * -28}px, 0)`;
+      }
+    };
+    const requestHeroSceneUpdate = () => {
+      if (!motionFrame) motionFrame = requestAnimationFrame(updateHeroScene);
+    };
+    window.addEventListener('scroll', requestHeroSceneUpdate, { passive: true });
+    window.addEventListener('resize', requestHeroSceneUpdate);
+    updateHeroScene();
+
     const revealItems = document.querySelectorAll('[data-reveal]');
     const revealAll = () => revealItems.forEach((item) => item.dataset.visible = '');
 
