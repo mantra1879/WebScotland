@@ -47,7 +47,6 @@
     .hero-route-map.is-visible { opacity: .96; transform: rotate(-2deg) scale(1); }
     .hero-route-map svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 0 8px rgba(7, 14, 12, .55)); }
     .map-contour { fill: none; stroke: rgba(255,255,255,.26); stroke-width: 1.2; }
-    .map-outline { fill: none; stroke: rgba(255,255,255,.52); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 13; }
     .map-route { fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 4 16; filter: drop-shadow(0 0 4px rgba(255,255,255,.78)); }
     .hero-route-map.is-visible .map-route { animation: map-route-draw 900ms var(--ease-out) both; }
     .map-point { fill: #fff; stroke: rgba(19, 31, 26, .9); stroke-width: 2; }
@@ -157,15 +156,14 @@
       <div class="hero-sticky">
         <div class="hero-media" aria-hidden="true"></div>
         <div class="hero-scenes" aria-hidden="true">
-          <div class="hero-scene is-active" data-scene="0" style="background-image: url(&quot;https://images.unsplash.com/photo-1659977193681-c40fa885527e?auto=format&amp;fit=crop&amp;w=2400&amp;q=88&quot;); background-position: center 48%; opacity: 1; transform: scale(1.08) translate3d(0px, 0%, 0px);"></div>
-          <div class="hero-scene" data-scene="1" style="background-image: url(&quot;https://images.unsplash.com/photo-1608157184561-689ee27e0192?auto=format&amp;fit=crop&amp;w=2400&amp;q=88&quot;); background-position: center 52%; opacity: 0; transform: scale(1.08) translate3d(0px, 0%, 0px);"></div>
-          <div class="hero-scene" data-scene="2" style="background-image: url(&quot;https://images.unsplash.com/photo-1732045133230-1a670eef8620?auto=format&amp;fit=crop&amp;w=2400&amp;q=88&quot;); background-position: center 46%; opacity: 0; transform: scale(1.08) translate3d(0px, 0%, 0px);"></div>
+          <div class="hero-scene" data-scene="0" style="background-image: url(&quot;https://images.unsplash.com/photo-1659977193681-c40fa885527e?auto=format&amp;fit=crop&amp;w=2400&amp;q=88&quot;); background-position: center 48%; opacity: 0; transform: scale(1.16) translate3d(0px, -2%, 0px);"></div>
+          <div class="hero-scene" data-scene="1" style="background-image: url(&quot;https://images.unsplash.com/photo-1608157184561-689ee27e0192?auto=format&amp;fit=crop&amp;w=2400&amp;q=88&quot;); background-position: center 52%; opacity: 0; transform: scale(1.16) translate3d(0px, -2%, 0px);"></div>
+          <div class="hero-scene is-active" data-scene="2" style="background-image: url(&quot;https://images.unsplash.com/photo-1732045133230-1a670eef8620?auto=format&amp;fit=crop&amp;w=2400&amp;q=88&quot;); background-position: center 46%; opacity: 1; transform: scale(1.16) translate3d(0px, -2%, 0px);"></div>
         </div>
-        <div class="hero-route-map" aria-hidden="true">
+        <div class="hero-route-map is-visible" aria-hidden="true">
           <svg viewBox="0 0 900 560" role="img" aria-label="Antique map of the route from Edinburgh to the Isle of Skye">
             <path class="map-contour" d="M70 110c90-72 164 62 247-6s139-50 219-2 178 44 302-38M36 230c116-62 175 50 264 1s163-23 231 28 197 23 336-31M55 385c88-49 165 43 250-12s145-3 226 36 179 16 306-29M102 500c103-53 185 23 270-16s159-10 245 26 164 12 237-25"></path>
             <path class="map-contour" d="M170 44c46 56 60 113 14 168s-29 120 31 158 61 112 18 153M396 32c-31 80 39 122 10 194s-5 118 67 152 70 111 29 164M664 36c-42 75 25 130-9 198s-3 117 65 153 54 105 13 153"></path>
-            <path class="map-outline" d="M100 74c106-41 220-20 314-27 103-8 217 14 331 0 70-9 104 17 83 66-17 40-5 83 18 126 30 58-4 108-60 129-103 39-201 32-304 55-108 24-203 8-307 23-89 13-131-17-110-79 15-45-17-94-11-141 5-40 8-78 46-92z"></path>
             <path class="map-route" d="M160 134 C245 188 258 246 350 256 S475 286 500 350 S590 388 648 428 S721 464 782 502"></path>
             <circle class="map-point" cx="160" cy="134" r="7"></circle>
             <circle class="map-point" cx="350" cy="256" r="7"></circle>
@@ -177,9 +175,9 @@
             <text class="map-label" x="682" y="487">ISLE OF SKYE</text>
             <text class="map-caption" x="38" y="528">THE NORTHBOUND ROUTE · SCOTLAND</text>
             <text class="map-caption" x="765" y="42">N ↑</text>
-            <image class="map-art" href="assets/unicorn.png" x="610" y="4" width="220" height="292" preserveAspectRatio="xMidYMid meet" transform="rotate(4 720 150)"></image>
-            <image class="map-art" href="assets/thistle.png" x="34" y="330" width="260" height="275" preserveAspectRatio="xMidYMid meet"></image>
-            <image class="map-art" href="assets/monster.png" x="650" y="300" width="220" height="332" preserveAspectRatio="xMidYMid meet"></image>
+            <image class="map-art" href="assets/unicorn.png" x="665" y="68" width="145" height="156" preserveAspectRatio="xMidYMid meet" transform="rotate(4 737.5 146)"></image>
+            <image class="map-art" href="assets/thistle.png" x="28" y="332" width="145" height="156" preserveAspectRatio="xMidYMid meet"></image>
+            <image class="map-art" href="assets/monster.png" x="735" y="302" width="145" height="156" preserveAspectRatio="xMidYMid meet"></image>
           </svg>
         </div>
         <header class="topbar">
@@ -193,7 +191,7 @@
             <a href="#journey">О поездке</a>
           </nav>
         </header>
-        <div class="hero-content" id="top" style="opacity: 1; transform: translate3d(0px, 0px, 0px);">
+        <div class="hero-content" id="top" style="opacity: 0; transform: translate3d(0px, -28px, 0px);">
           <h1 id="page-title">Там, где<br>кончается дорога</h1>
           <p class="hero-copy">Острова, горные перевалы и озёра цвета стали. Путешествие на край карты — в своём ритме.</p>
         </div>
@@ -205,7 +203,7 @@
           </div>
           <a class="scroll-cue" href="#journey">Исследовать маршрут ↓</a>
         </div>
-        <div class="hero-chapter" aria-live="polite" style="opacity: 1;"><span>01 / 03</span><strong>Дорога на север</strong></div>
+        <div class="hero-chapter" aria-live="polite" style="opacity: 0;"><span>03 / 03</span><strong>Острова за горизонтом</strong></div>
         <div class="hero-progress" aria-hidden="true"></div>
       </div>
     </section>
